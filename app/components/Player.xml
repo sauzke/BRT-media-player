@@ -23,6 +23,8 @@
     <Video id="video" width="1920" height="1080" enableUI="false" enableTrickPlay="false" notificationInterval="0.2" />
     <Label id="measure" translation="[0,-2000]" />
     <Group id="cueLines" />
+    <!-- Has the focus while the menu is closed -->
+    <Group id="remote" />
     <Group id="osd" visible="false">
       <Rectangle translation="[0,868]" width="1920" height="212" color="0x0B0E14D9" />
       <Label id="title" translation="[96,888]" width="1728" color="0xF2F5FAFF" />
@@ -47,5 +49,6 @@
     <Timer id="scanTimer" duration="0.3" repeat="true" />
     <Timer id="seekTimer" duration="0.5" />
     <Timer id="trackTimer" duration="1.5" />
+    <Timer id="focusTimer" duration="0.05" />
   </children>
 </component>

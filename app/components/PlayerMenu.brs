@@ -13,7 +13,15 @@ sub closeMenu()
     m.menu.visible = false
     m.menuStack = []
     m.menuClosed.Mark()
-    m.top.setFocus(true)
+    takeFocus()
+    ' The list may take the focus back once it is done with the button press.
+    m.focusTimer.control = "start"
+end sub
+
+' A hidden list that keeps the focus would swallow the next button presses. Focusing
+' the player itself does not take it away, because the list is inside the player.
+sub takeFocus()
+    if not m.menu.visible and not m.closing then m.remote.setFocus(true)
 end sub
 
 sub menuBack()

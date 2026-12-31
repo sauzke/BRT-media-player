@@ -1,5 +1,5 @@
 sub init()
-    for each id in ["video", "measure", "cueLines", "osd", "title", "bar", "status", "keys", "center", "noticeBox", "notice", "menu", "menuTitle", "menuList", "osdTimer", "noticeTimer", "holdTimer", "scanTimer", "seekTimer", "trackTimer"]
+    for each id in ["video", "measure", "cueLines", "osd", "title", "bar", "status", "keys", "center", "noticeBox", "notice", "menu", "menuTitle", "menuList", "osdTimer", "noticeTimer", "holdTimer", "scanTimer", "seekTimer", "trackTimer", "remote", "focusTimer"]
         m[id] = m.top.findNode(id)
     end for
     fonts = m.global.fonts
@@ -22,6 +22,7 @@ sub init()
     m.scanTimer.observeField("fire", "onScan")
     m.seekTimer.observeField("fire", "commitSeek")
     m.trackTimer.observeField("fire", "onTracksSettled")
+    m.focusTimer.observeField("fire", "takeFocus")
 
     m.attempt = 0
     m.failed = false
