@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Browser: a stack of folders whose first level lists drives and servers. -->
+<component name="MainScene" extends="Scene">
+  <interface>
+    <field id="exitApp" type="boolean" alwaysNotify="true" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/source/text.brs" />
+  <script type="text/brightscript" uri="pkg:/source/files.brs" />
+  <script type="text/brightscript" uri="pkg:/source/positions.brs" />
+  <script type="text/brightscript" uri="MainScene.brs" />
+  <children>
+    <Rectangle width="1920" height="1080" color="0x10141CFF" />
+    <Group id="browser">
+      <Label id="heading" translation="[96,56]" width="1728" color="0xF2F5FAFF" />
+      <Label id="trail" translation="[96,124]" width="1728" color="0xA9B6CCFF" />
+      <MarkupList id="list" translation="[96,190]" itemComponentName="RowItem" itemSize="[1728,76]" itemSpacing="[0,6]" numRows="9" drawFocusFeedback="false" vertFocusAnimationStyle="floatingFocus" />
+      <Label id="message" translation="[260,400]" width="1400" horizAlign="center" wrap="true" lineSpacing="12" color="0xC9D4E8FF" />
+      <Label id="fullName" translation="[96,946]" width="1728" color="0xF2F5FAFF" />
+      <Label id="hint" translation="[96,1000]" width="1728" color="0xA9B6CCFF" />
+    </Group>
+    <Group id="resume" visible="false">
+      <Rectangle width="1920" height="1080" color="0x000000A6" />
+      <Rectangle translation="[460,370]" width="1000" height="340" color="0x1B2333FF" />
+      <Label id="resumeTitle" translation="[510,410]" width="900" color="0xF2F5FAFF" />
+      <LabelList id="resumeList" translation="[510,500]" itemSize="[900,72]" itemSpacing="[0,8]" numRows="2" vertFocusAnimationStyle="floatingFocus" color="0xDCE3F0FF" focusedColor="0x10141CFF" />
+    </Group>
+  </children>
+</component>

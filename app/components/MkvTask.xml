@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Finds the ASS and SRT subtitle tracks inside a video and, if asked, keeps loading one. -->
+<component name="MkvTask" extends="Task">
+  <interface>
+    <!-- { url, track }; without a track the available ones are listed -->
+    <field id="request" type="assocarray" />
+    <!-- { tracks, complete }, { cues } or { error } -->
+    <field id="result" type="assocarray" alwaysNotify="true" />
+    <field id="position" type="float" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/source/text.brs" />
+  <script type="text/brightscript" uri="pkg:/source/srt.brs" />
+  <script type="text/brightscript" uri="pkg:/source/ass.brs" />
+  <script type="text/brightscript" uri="pkg:/source/mkv.brs" />
+  <script type="text/brightscript" uri="MkvTask.brs" />
+</component>
