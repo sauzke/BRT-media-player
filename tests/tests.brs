@@ -14,6 +14,7 @@ sub main()
     testFiles()
     testDlna()
     testPositions()
+    testLinks()
     print "RESULT passed="; m.passed; " failed="; m.failed
 end sub
 
@@ -274,4 +275,21 @@ sub testPositions()
     end for
     check("only the newest are kept", [savedPositions().Count(), savedPosition("b"), savedPosition("k1"), savedPosition("k200")], [200, 0, 1, 200])
     check("what to save", [positionToSave(20, 6000), positionToSave(3000.7, 6000), positionToSave(5950, 6000), positionToSave(500, 0)], [0, 3000, 0, 500])
+end sub
+
+sub testLinks()
+    server = { id: "uuid:1-2", title: "NAS" }
+    check("usb link", linkFor({ id: "ext1:/Films/A b.mkv" }, invalid), "usb:/Films/A b.mkv")
+    check("dlna link", linkFor({ id: "64$1$2" }, server), "dlna:uuid:1-2|64$1$2")
+    check("parse usb link", parseLink("usb:/Films/A b.mkv"), { path: "/Films/A b.mkv" })
+    check("parse dlna link", parseLink("dlna:uuid:1-2|64$1|2"), { serverId: "uuid:1-2", objectId: "64$1|2" })
+    for each bad in ["", "usb:", "usb:/", "dlna:", "dlna:|1", "dlna:x", "dlna:x|", "12345", invalid, 7]
+        check("bad link", parseLink(bad), invalid)
+    end for
+    fs = CreateObject("roFileSystem")
+    found = openUsbLink(fs, "/usb/" + listUsbFolder(fs, "ext1:/usb/").items.Peek().title)
+    check("usb link opens", [found.title, found.play, found.focused, found.subtitles.Count() > 0], ["usb", true, found.items.Count() - 1, true])
+    folder = openUsbLink(fs, "/usb/")
+    check("usb folder link", [folder.title, folder.play, folder.items.Count()], ["usb", false, found.items.Count()])
+    check("usb link not found", [openUsbLink(fs, "/usb/none.mkv").error, openUsbLink(fs, "/none/a.mkv").error], ["not found", "not found"])
 end sub

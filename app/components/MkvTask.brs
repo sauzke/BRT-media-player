@@ -53,11 +53,18 @@ sub followTrack(mkv as object, track as object)
     loader.extras.SetModeCaseSensitive()
     loadedTo = -1.0
     windowStart = 0.0
+    ahead = 300
     while true
+        if m.top.freeMemory then
+            m.top.freeMemory = false
+            forgetLines(loader, index)
+            ahead = 150
+            loadedTo = -1.0
+        end if
         now = m.top.position
         if now < windowStart or now > loadedTo - 120 then
             windowStart = now - 60
-            loadedTo = now + 300
+            loadedTo = now + ahead
             ' What is needed right away comes first.
             for each part in [[now, now + 10], [now - 30, now + 60], [windowStart, now + 150], [windowStart, loadedTo]]
                 if not loadLines(loader, index, part[0], part[1], now) then exit for
@@ -69,6 +76,15 @@ sub followTrack(mkv as object, track as object)
         end if
         sleep(250)
     end while
+end sub
+
+sub forgetLines(loader as object, index as object)
+    loader.cues.Clear()
+    loader.extras.Clear()
+    loader.mkv.done.Clear()
+    for each line in index
+        line.loaded = false
+    end for
 end sub
 
 ' Load what is shown between two times. False if it was not finished.

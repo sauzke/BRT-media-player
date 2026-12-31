@@ -3,11 +3,17 @@
 <component name="MainScene" extends="Scene">
   <interface>
     <field id="exitApp" type="boolean" alwaysNotify="true" />
+    <!-- { contentId, atLaunch }: a video to open, see links.brs -->
+    <field id="link" type="assocarray" alwaysNotify="true" onChange="onLink" />
+    <field id="freeMemory" type="boolean" alwaysNotify="true" onChange="onFreeMemory" />
   </interface>
   <script type="text/brightscript" uri="pkg:/source/text.brs" />
   <script type="text/brightscript" uri="pkg:/source/files.brs" />
   <script type="text/brightscript" uri="pkg:/source/positions.brs" />
+  <script type="text/brightscript" uri="pkg:/source/dlna.brs" />
+  <script type="text/brightscript" uri="pkg:/source/links.brs" />
   <script type="text/brightscript" uri="MainScene.brs" />
+  <script type="text/brightscript" uri="SceneLinks.brs" />
   <children>
     <Rectangle width="1920" height="1080" color="0x10141CFF" />
     <Group id="browser">
@@ -24,5 +30,11 @@
       <Label id="resumeTitle" translation="[510,410]" width="900" color="0xF2F5FAFF" />
       <LabelList id="resumeList" translation="[510,500]" itemSize="[900,72]" itemSpacing="[0,8]" numRows="2" vertFocusAnimationStyle="floatingFocus" color="0xDCE3F0FF" focusedColor="0x10141CFF" />
     </Group>
+    <Group id="linkBox" visible="false">
+      <Rectangle translation="[560,64]" width="800" height="72" color="0x1B2333FF" />
+      <Label id="linkText" translation="[584,64]" width="752" height="72" horizAlign="center" vertAlign="center" color="0xF2F5FAFF" />
+    </Group>
+    <Timer id="linkTimer" duration="20" />
+    <Timer id="linkBoxTimer" duration="5" />
   </children>
 </component>

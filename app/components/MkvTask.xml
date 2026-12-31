@@ -7,6 +7,8 @@
     <!-- { tracks, complete }, { cues } or { error } -->
     <field id="result" type="assocarray" alwaysNotify="true" />
     <field id="position" type="float" />
+    <!-- Set to drop the lines loaded so far and keep fewer from then on -->
+    <field id="freeMemory" type="boolean" value="false" />
   </interface>
   <script type="text/brightscript" uri="pkg:/source/text.brs" />
   <script type="text/brightscript" uri="pkg:/source/srt.brs" />

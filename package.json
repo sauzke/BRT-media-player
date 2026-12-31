@@ -1,7 +1,7 @@
 {
-  "name": "better-roku-media-player",
+  "name": "brt-media-player",
   "version": "1.0.0",
-  "description": "Roku media player for USB and DLNA videos with subtitles in any language",
+  "description": "Media player for Roku TVs: USB and DLNA videos with subtitles in any language",
   "scripts": {
     "build": "bsc --project bsconfig.json --create-package true",
     "test": "tests/run.sh"

@@ -68,6 +68,7 @@ sub onState()
         m.center.text = ""
         if not m.started then
             m.started = true
+            m.top.playing = true
             showOsd()
             ' Embedded tracks are only known once playback starts.
             m.trackTimer.control = "start"
