@@ -1,3 +1,5 @@
+I got really tired of the Roku TV Media for lack of language support so I build one with Claude.
+
 # Better Roku Media Player
 
 Plays videos from a USB drive or a DLNA server on the home network, with file
