@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Runs for the life of the app and reports USB drives and DLNA servers. -->
+<component name="DiscoveryTask" extends="Task">
+  <interface>
+    <field id="sources" type="array" />
+    <field id="rescan" type="boolean" alwaysNotify="true" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/source/files.brs" />
+  <script type="text/brightscript" uri="pkg:/source/dlna.brs" />
+  <script type="text/brightscript" uri="DiscoveryTask.brs" />
+</component>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Full-screen playback with its own controls, menu and subtitle renderer. -->
+<component name="Player" extends="Group">
+  <interface>
+    <!-- { title, candidates: [{url, format}], subtitles: [{name, url}], defaultSubtitle,
+         key: name for saving the position, startAt: seconds } -->
+    <field id="request" type="assocarray" onChange="onRequest" />
+    <!-- Set before closed if the video ended by itself and auto-play is on -->
+    <field id="playNext" type="boolean" value="false" />
+    <field id="closed" type="boolean" alwaysNotify="true" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/source/text.brs" />
+  <script type="text/brightscript" uri="pkg:/source/encoding.brs" />
+  <script type="text/brightscript" uri="pkg:/source/srt.brs" />
+  <script type="text/brightscript" uri="pkg:/source/ass.brs" />
+  <script type="text/brightscript" uri="pkg:/source/language.brs" />
+  <script type="text/brightscript" uri="pkg:/source/positions.brs" />
+  <script type="text/brightscript" uri="Player.brs" />
+  <script type="text/brightscript" uri="PlayerSubtitles.brs" />
+  <script type="text/brightscript" uri="PlayerMenu.brs" />
+  <children>
+    <Rectangle width="1920" height="1080" color="0x000000FF" />
+    <Video id="video" width="1920" height="1080" enableUI="false" enableTrickPlay="false" notificationInterval="0.2" />
+    <Label id="measure" translation="[0,-2000]" />
+    <Group id="cueLines" />
+    <Group id="osd" visible="false">
+      <Rectangle translation="[0,868]" width="1920" height="212" color="0x0B0E14D9" />
+      <Label id="title" translation="[96,888]" width="1728" color="0xF2F5FAFF" />
+      <Rectangle translation="[96,956]" width="1728" height="10" color="0x465069FF" />
+      <Rectangle id="bar" translation="[96,956]" width="0" height="10" color="0x5B92FFFF" />
+      <Label id="status" translation="[96,990]" width="900" color="0xF2F5FAFF" />
+      <Label id="keys" translation="[924,990]" width="900" horizAlign="right" color="0xA9B6CCFF" text="OK: pause     Left / Right: skip     Down: Options" />
+    </Group>
+    <Label id="center" translation="[260,440]" width="1400" horizAlign="center" wrap="true" lineSpacing="12" color="0xF2F5FAFF" />
+    <Group id="noticeBox" visible="false">
+      <Rectangle translation="[96,64]" width="1100" height="72" color="0x0B0E14D9" />
+      <Label id="notice" translation="[120,64]" width="1052" height="72" vertAlign="center" color="0xF2F5FAFF" />
+    </Group>
+    <Group id="menu" visible="false">
+      <Rectangle translation="[1040,0]" width="880" height="1080" color="0x0B0E14F2" />
+      <Label id="menuTitle" translation="[1090,60]" width="780" color="0xF2F5FAFF" />
+      <LabelList id="menuList" translation="[1090,150]" itemSize="[780,64]" itemSpacing="[0,6]" numRows="12" vertFocusAnimationStyle="floatingFocus" color="0xDCE3F0FF" focusedColor="0x10141CFF" />
+    </Group>
+    <Timer id="osdTimer" duration="4" />
+    <Timer id="noticeTimer" duration="4" />
+    <Timer id="holdTimer" duration="0.3" repeat="true" />
+    <Timer id="scanTimer" duration="0.3" repeat="true" />
+    <Timer id="seekTimer" duration="0.5" />
+    <Timer id="trackTimer" duration="1.5" />
+  </children>
+</component>

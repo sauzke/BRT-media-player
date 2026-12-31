@@ -1,0 +1,11 @@
+﻿[Script Info]
+ScriptType: v4.00+
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize
+Style: Default,Arial,48
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:01.00,0:00:39.00,Default,,0,0,0,,{\i1}Все люди{\i0} рождаются,\Nсвободными 人人生而自由
+Dialogue: 0,0:00:01.00,0:00:39.00,Default,,0,0,0,,{\an7\pos(100,80)}Sign text
