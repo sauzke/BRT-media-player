@@ -8,6 +8,11 @@
     <!-- Set before closed if the video ended by itself and auto-play is on -->
     <field id="playNext" type="boolean" value="false" />
     <field id="closed" type="boolean" alwaysNotify="true" />
+    <!-- Set by the player once the video plays -->
+    <field id="playing" type="boolean" value="false" />
+    <!-- Set from outside to stop -->
+    <field id="stop" type="boolean" onChange="closePlayer" />
+    <field id="freeMemory" type="boolean" alwaysNotify="true" onChange="onFreeMemory" />
   </interface>
   <script type="text/brightscript" uri="pkg:/source/text.brs" />
   <script type="text/brightscript" uri="pkg:/source/encoding.brs" />

@@ -120,17 +120,8 @@ function browseServer(server as object, objectId as string) as object
     result = { items: [], subtitles: [] }
     start = 0
     while start < 10000
-        q = Chr(34)
-        body = "<?xml version=" + q + "1.0" + q + " encoding=" + q + "utf-8" + q + "?>"
-        body = body + "<s:Envelope xmlns:s=" + q + "http://schemas.xmlsoap.org/soap/envelope/" + q + " s:encodingStyle=" + q + "http://schemas.xmlsoap.org/soap/encoding/" + q + "><s:Body>"
-        body = body + "<u:Browse xmlns:u=" + q + server.serviceType + q + "><ObjectID>" + xmlEscape(objectId) + "</ObjectID><BrowseFlag>BrowseDirectChildren</BrowseFlag><Filter>" + browseFilter() + "</Filter>"
-        body = body + "<StartingIndex>" + start.ToStr() + "</StartingIndex><RequestedCount>200</RequestedCount><SortCriteria></SortCriteria></u:Browse></s:Body></s:Envelope>"
-        headers = { "Content-Type": "text/xml; charset=" + q + "utf-8" + q }
-        headers["SOAPACTION"] = q + server.serviceType + "#Browse" + q
-        response = httpRequest(server.controlUrl, body, headers, 20000)
-        if response.code <> 200 then return { error: "The media server did not respond (code " + response.code.ToStr() + "). Check that it is still running." }
-        page = parseBrowseResponse(response.text, server.controlUrl)
-        if page = invalid then return { error: "The media server sent a reply this app could not read." }
+        page = browsePage(server, objectId, "BrowseDirectChildren", start)
+        if page.error <> invalid then return page
         result.items.Append(page.items)
         result.subtitles.Append(page.subtitles)
         start = start + page.returned
@@ -139,6 +130,22 @@ function browseServer(server as object, objectId as string) as object
     sortItems(result.items)
     result.subtitles = uniqueSubtitles(result.subtitles)
     return result
+end function
+
+' With the flag "BrowseMetadata" the entry itself, otherwise up to 200 of its children.
+function browsePage(server as object, objectId as string, flag as string, start as integer) as object
+    q = Chr(34)
+    body = "<?xml version=" + q + "1.0" + q + " encoding=" + q + "utf-8" + q + "?>"
+    body = body + "<s:Envelope xmlns:s=" + q + "http://schemas.xmlsoap.org/soap/envelope/" + q + " s:encodingStyle=" + q + "http://schemas.xmlsoap.org/soap/encoding/" + q + "><s:Body>"
+    body = body + "<u:Browse xmlns:u=" + q + server.serviceType + q + "><ObjectID>" + xmlEscape(objectId) + "</ObjectID><BrowseFlag>" + flag + "</BrowseFlag><Filter>" + browseFilter() + "</Filter>"
+    body = body + "<StartingIndex>" + start.ToStr() + "</StartingIndex><RequestedCount>200</RequestedCount><SortCriteria></SortCriteria></u:Browse></s:Body></s:Envelope>"
+    headers = { "Content-Type": "text/xml; charset=" + q + "utf-8" + q }
+    headers["SOAPACTION"] = q + server.serviceType + "#Browse" + q
+    response = httpRequest(server.controlUrl, body, headers, 20000)
+    if response.code <> 200 then return { error: "The media server did not respond (code " + response.code.ToStr() + "). Check that it is still running." }
+    page = parseBrowseResponse(response.text, server.controlUrl)
+    if page = invalid then return { error: "The media server sent a reply this app could not read." }
+    return page
 end function
 
 function uniqueSubtitles(list as object) as object
@@ -165,9 +172,10 @@ function parseBrowseResponse(text as string, baseUrl as string) as object
     didl = CreateObject("roXMLElement")
     if not didl.Parse(xmlText(response, "Result")) then return invalid
 
-    page = { items: [], subtitles: [], total: Val(xmlText(response, "TotalMatches"), 10), returned: 0 }
+    page = { items: [], subtitles: [], total: Val(xmlText(response, "TotalMatches"), 10), returned: 0, parentId: "0" }
     for each entry in xmlChildren(didl)
         page.returned = page.returned + 1
+        if page.returned = 1 then page.parentId = xmlAttribute(entry, "parentID")
         title = xmlText(entry, "title")
         id = xmlAttribute(entry, "id")
         if localName(entry) = "container" then

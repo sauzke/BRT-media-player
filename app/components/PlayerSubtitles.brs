@@ -120,6 +120,11 @@ sub onMkvCues(event as object)
     end if
 end sub
 
+' Subtitles read so far are the only thing that keeps growing.
+sub onFreeMemory()
+    if m.mkvTask <> invalid then m.mkvTask.freeMemory = true
+end sub
+
 sub stopMkvTasks()
     if m.mkvTask <> invalid then m.mkvTask.control = "STOP"
     if m.mkvSearch <> invalid then m.mkvSearch.control = "STOP"

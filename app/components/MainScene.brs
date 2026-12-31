@@ -5,7 +5,7 @@ sub init()
     m.global.fonts = {
         heading: appFont(52), row: appFont(34), small: appFont(28), badge: appFont(24)
     }
-    for each id in ["heading", "trail", "list", "message", "fullName", "hint", "browser", "resume", "resumeTitle", "resumeList"]
+    for each id in ["heading", "trail", "list", "message", "fullName", "hint", "browser", "resume", "resumeTitle", "resumeList", "linkBox", "linkText", "linkTimer", "linkBoxTimer"]
         m[id] = m.top.findNode(id)
     end for
     m.heading.font = m.global.fonts.heading
@@ -18,11 +18,12 @@ sub init()
     m.resumeList.focusedFont = m.global.fonts.row
     m.resumeList.observeField("itemSelected", "onResumeChosen")
 
-    m.levels = [{ title: "Better Roku Media Player", items: [], subtitles: [], focused: 0, loading: true }]
+    m.levels = [{ title: "BRT Media Player", items: [], subtitles: [], focused: 0, loading: true }]
     m.sources = []
     m.list.observeField("itemSelected", "onSelected")
     m.list.observeField("itemFocused", "onFocused")
 
+    initLinks()
     m.discovery = CreateObject("roSGNode", "DiscoveryTask")
     m.discovery.observeField("sources", "onSources")
     m.discovery.control = "RUN"
@@ -48,6 +49,7 @@ sub onSources()
         if root.items[i].id = chosen then root.focused = i
     end for
     if m.levels.Count() = 1 then showLevel()
+    followLink()
 end sub
 
 sub showLevel()
@@ -112,6 +114,7 @@ sub onSelected()
     if index < 0 or index >= level.items.Count() then return
     level.focused = index
     item = level.items[index]
+    cancelLink()
     if item.kind = "video" then
         m.resumeAt = savedPosition(videoKey(item))
         if m.resumeAt > 0 then askResume(item) else playVideo(item, level.subtitles, 0)
@@ -172,6 +175,8 @@ end sub
 sub playVideo(item as object, folderSubtitles as object, startAt as integer)
     m.player = CreateObject("roSGNode", "Player")
     m.player.observeField("closed", "onPlayerClosed")
+    m.player.observeField("playing", "finishLaunch")
+    print "Deep link: contentId="; linkFor(item, m.levels.Peek().server).EncodeUriComponent()
     m.top.appendChild(m.player)
     m.browser.visible = false
     m.player.setFocus(true)
@@ -187,6 +192,7 @@ sub onPlayerClosed()
     playNext = m.player.playNext
     m.top.removeChild(m.player)
     m.player = invalid
+    finishLaunch()
     if playNext then
         level = m.levels.Peek()
         index = nextVideo(level.items, level.focused)
@@ -200,6 +206,11 @@ sub onPlayerClosed()
     showLevel()
 end sub
 
+' The TV is running out of memory.
+sub onFreeMemory()
+    if m.player <> invalid then m.player.freeMemory = true
+end sub
+
 function onKeyEvent(key as string, press as boolean) as boolean
     if not press or m.player <> invalid then return false
     if m.resume.visible then
@@ -210,6 +221,7 @@ function onKeyEvent(key as string, press as boolean) as boolean
         return true
     end if
     if key = "back" then
+        cancelLink()
         if m.levels.Count() = 1 then return false
         m.browse = invalid
         m.levels.Pop()

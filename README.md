@@ -7,6 +7,8 @@ names and `.srt` or `.ass` subtitles in any language.
 
 ## Install on the TV
 
+The TV needs Roku OS 15.1 or newer (Settings > System > About).
+
 1. On the remote press Home x3, Up x2, Right, Left, Right, Left, Right. Enable the
    installer, choose a password, and note the address shown.
 2. On a computer on the same network, open that address (`http://<TV address>`).
@@ -45,6 +47,23 @@ the last minute. Auto-play always starts the next video from the beginning.
 3. Options (Down) > Subtitles lists every subtitle file in the folder.
 
 Files that are not Unicode are recognised automatically.
+
+## Deep links
+
+A video can be opened from outside the app, for example by a phone shortcut:
+
+    curl -d "" "http://<TV address>:8060/launch/dev?contentId=<id>&mediaType=movie"
+
+While the app is running, use `/input` instead of `/launch/dev`. The id is one of these,
+URL-encoded:
+
+- `usb:/Films/Movie.mkv`: a path on a USB drive
+- `dlna:<server id>|<item id>`: a video on a media server. Servers may give their videos
+  new ids when they rebuild their library.
+
+To find an id, play the video and read the `Deep link:` line in the developer console
+(`telnet <TV address> 8085`). A folder's id opens the folder. Videos resume where they
+were left.
 
 ## Limits
 
